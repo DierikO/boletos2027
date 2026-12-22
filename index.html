@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boleto Gratuito 2027 - San Carlos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#272a31;--orange:#f4ba2d;--blue:#29548f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:15px/1.65 Poppins,sans-serif;color:var(--black);background:#e5e5e5}
+.page{max-width:720px;margin:auto;background:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px}
+header img{height:56px}
+header a{color:var(--blue);font-weight:600;text-decoration:none}
+.hero{background:var(--blue);color:#fff;padding:36px 22px 0}
+h1{font-size:clamp(34px,9vw,56px);font-weight:800;line-height:1.05;margin-bottom:12px}
+.ruta{height:44px;margin-top:22px;position:relative;border-bottom:6px solid var(--orange)}
+.bus{position:absolute;bottom:-4px;font-size:34px;left:calc(100% - 46px);animation:llega 2.4s ease-out}
+@keyframes llega{from{left:0}}
+section{padding:28px 22px;border-bottom:2px solid #e5e5e5}
+h2{font-size:20px;line-height:1.3;margin-bottom:8px}
+.btn{display:block;width:100%;padding:15px;margin-top:14px;font:600 15px Poppins,sans-serif;text-align:center;text-decoration:none;cursor:pointer;border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff}
+.sec{background:#fff;color:var(--blue)}
+.nuevo{background:var(--orange);border-color:var(--orange);color:var(--black);animation:pulso 1.8s 3}
+@keyframes pulso{50%{box-shadow:0 0 0 10px #f4ba2d55}}
+a:focus-visible,button:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.panel{margin-top:14px;padding:16px 18px;background:#f4f6fa;border-left:5px solid var(--blue)}
+.panel.fx{background:#fff8e6;border-color:var(--orange)}
+.panel[hidden]{display:none}
+.panel ol,.panel ul{padding-left:20px}
+.fx>*,.fx li{animation:entra .5s both}
+.fx li:nth-child(2){animation-delay:.2s}
+.fx li:nth-child(3){animation-delay:.4s}
+@keyframes entra{from{opacity:0;transform:translateX(-30px)}}
+footer{padding:24px 22px;text-align:center;font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <img src="./images/Bicentenario.png" alt="Municipalidad de San Carlos">
+  <a href="./index.html">Inicio</a>
+</header>
+<main>
+<div class="hero">
+  <h1>Boleto Gratuito 2027</h1>
+  <p>Descargá tu constancia, revisá qué necesitás y prepará tu documentación.</p>
+  <div class="ruta" aria-hidden="true"><span class="bus">🚌</span></div>
+</div>
+
+<section>
+  <h2>Constancia de alumno regular 2027</h2>
+  <p>Descargá el modelo, imprimilo y llevalo a tu escuela para que lo complete, firme y selle. Sin firma y sello no tiene validez.</p>
+  <a class="btn" href="./constancia-alumno-regular-2027.pdf" download>Descargar constancia (PDF)</a>
+</section>
+
+<section>
+  <h2>¿Ya sos alumno regular?</h2>
+  <button class="btn sec" aria-expanded="false" aria-controls="regular">Ver indicaciones para alumno regular</button>
+  <div class="panel" id="regular" hidden>
+    <p>Para renovar el Boleto Gratuito Interior (primario y secundario) prepará:</p>
+    <ol>
+      <li>Constancia de inscripción o preinscripción, válida hasta el 15 de febrero de 2027.</li>
+      <li>Foto del DNI, frente y dorso.</li>
+      <li>Foto de frente del estudiante, para la tarjeta.</li>
+    </ol>
+    <p>Consultas a la AMT por WhatsApp: <a href="https://wa.me/5493874668989">387 466-8989</a>. Si sos terciario o universitario, consultá tus requisitos.</p>
+  </div>
+</section>
+
+<section>
+  <h2>¿Es tu primera vez?</h2>
+  <button class="btn nuevo" aria-expanded="false" aria-controls="ingresante">Soy ingresante al Boleto Gratuito</button>
+  <div class="panel fx" id="ingresante" hidden>
+    <p><b>¡Bienvenido! 🎉</b> Seguí estos pasos:</p>
+    <ol>
+      <li>Pedí en tu escuela la constancia de inscripción o preinscripción (válida hasta el 15 de febrero de 2027).</li>
+      <li>Sacale foto a tu DNI, frente y dorso.</li>
+      <li>Sacate una foto de frente y cargá todo en el formulario.</li>
+    </ol>
+    <a class="btn" href="./formulario.html">Cargar mi documentación</a>
+  </div>
+</section>
+</main>
+<footer>Municipalidad de San Carlos<br>Dirección de Educación</footer>
+</div>
+<script>
+document.querySelectorAll("button[aria-controls]").forEach(b => b.addEventListener("click", () => {
+  const p = document.getElementById(b.getAttribute("aria-controls"));
+  p.hidden = !p.hidden;
+  b.setAttribute("aria-expanded", !p.hidden);
+}));
+
+</script>
+</body>
+</html>

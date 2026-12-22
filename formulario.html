@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción Boleto Gratuito 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#272a31;--orange:#f4ba2d;--blue:#29548f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:15px/1.65 Poppins,sans-serif;color:var(--black);background:#e5e5e5}
+.page{max-width:720px;margin:auto;background:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px}
+header img{height:56px}
+header a{color:var(--blue);font-weight:600;text-decoration:none}
+.hero{background:var(--blue);color:#fff;padding:36px 22px 0}
+h1{font-size:clamp(34px,9vw,56px);font-weight:800;line-height:1.05;margin-bottom:12px}
+.ruta{height:44px;margin-top:22px;position:relative;border-bottom:6px solid var(--orange)}
+.bus{position:absolute;bottom:-4px;font-size:34px;left:calc(100% - 46px);animation:llega 2.4s ease-out}
+@keyframes llega{from{left:0}}
+section{padding:28px 22px;border-bottom:2px solid #e5e5e5}
+h2{font-size:20px;line-height:1.3;margin-bottom:8px}
+.btn{display:block;width:100%;padding:15px;margin-top:14px;font:600 15px Poppins,sans-serif;text-align:center;text-decoration:none;cursor:pointer;border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff}
+.sec{background:#fff;color:var(--blue)}
+.nuevo{background:var(--orange);border-color:var(--orange);color:var(--black);animation:pulso 1.8s 3}
+@keyframes pulso{50%{box-shadow:0 0 0 10px #f4ba2d55}}
+a:focus-visible,button:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.panel{margin-top:14px;padding:16px 18px;background:#f4f6fa;border-left:5px solid var(--blue)}
+.panel.fx{background:#fff8e6;border-color:var(--orange)}
+.panel[hidden]{display:none}
+.panel ol,.panel ul{padding-left:20px}
+.fx>*,.fx li{animation:entra .5s both}
+.fx li:nth-child(2){animation-delay:.2s}
+.fx li:nth-child(3){animation-delay:.4s}
+@keyframes entra{from{opacity:0;transform:translateX(-30px)}}
+footer{padding:24px 22px;text-align:center;font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+label{display:block;margin-top:16px;font-weight:600}
+input{width:100%;margin-top:6px;padding:12px;font:16px Poppins,sans-serif;border:1px solid #aab;border-radius:8px}
+small{display:block;font-weight:400}
+.btn:disabled{opacity:.6;cursor:wait}
+#status{display:none;margin-top:14px;padding:12px;border-radius:8px}
+#status.ok{background:#e3f4e6;color:#1b5e20}
+#status.err{background:#fdecea;color:#b3261e}
+.spinner{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-3px;border:3px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><img src="./images/Bicentenario.png" alt="Municipalidad de San Carlos"><a href="./index.html">Volver</a></header>
+<main>
+<div class="hero" style="padding-bottom:28px"><h1>Inscripción</h1><p>Usá fotos originales de la cámara. No se aceptan capturas ni fotos de WhatsApp.</p></div>
+<section id="formCard">
+<form id="docForm">
+<label for="dni">Número de DNI<small>Sin puntos</small></label>
+<input id="dni" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{7,8}" title="7 u 8 números, sin puntos" required>
+<label for="nombre">Nombre</label>
+<input id="nombre" type="text" required>
+<label for="apellido">Apellido</label>
+<input id="apellido" type="text" required>
+<label for="fechaNacimiento">Fecha de nacimiento</label>
+<input id="fechaNacimiento" type="date" required>
+<label for="contacto">Contacto: número de celular<small>Con código de área. Lo usaremos para contactarte y sumarte a un grupo de WhatsApp. Si el estudiante es menor, poné el de un adulto responsable.</small></label>
+<input id="contacto" type="tel" autocomplete="tel" placeholder="Ej: 3868 123456" pattern="[0-9 +\-]{10,18}" title="Número con código de área" required>
+<label for="dniFrente">Foto del DNI (frente)</label>
+<input id="dniFrente" type="file" accept="image/*" capture="environment" required>
+<label for="dniDorso">Foto del DNI (dorso)</label>
+<input id="dniDorso" type="file" accept="image/*" capture="environment" required>
+<label for="constancia">Constancia de inscripción o alumno regular<small>Foto, no PDF</small></label>
+<input id="constancia" type="file" accept="image/*" capture="environment" required>
+<label for="foto4x4">Foto de frente del estudiante (tipo 4x4)</label>
+<input id="foto4x4" type="file" accept="image/*" capture="user" required>
+<button class="btn" id="submitBtn" type="submit">Enviar Documentación</button>
+<div id="status" role="status"></div>
+</form>
+</section>
+<section id="receiptCard" hidden>
+<h2>✅ Documentación enviada</h2>
+<div id="receiptData"></div>
+<p>Guardá una captura de este comprobante.</p>
+<a class="btn" href="./index.html">Volver a la página principal</a>
+</section>
+</main>
+<footer>Municipalidad de San Carlos<br>Dirección de Educación</footer>
+</div>
+<script>
+  // URL /exec de tu Apps Script
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdS0c8l2hU89hOJ5rrnoa3JS1aM4kNt9invp9YJI4W-BkgLN7elruUT7a1TVi3v-65_Q/exec";
+
+  const camposFoto = [
+    { id: "dniFrente", label: "Foto DNI (Frente)", minKB: 250, minPx: 1000 },
+    { id: "dniDorso", label: "Foto DNI (Dorso)", minKB: 250, minPx: 1000 },
+    { id: "constancia", label: "Constancia de Alumno Regular", minKB: 250, minPx: 1000 },
+    { id: "foto4x4", label: "Foto tipo 4x4", minKB: 150, minPx: 600 }
+  ];
+
+  // Limpiar automáticamente si pegan DNI con puntos o espacios
+  document.getElementById("dni").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 8);
+  });
+
+  // Valida que no sea captura/WhatsApp y que tenga buena calidad
+  function validateImage(file, label, minSizeKB = 250, minDimension = 1000) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error(`Falta cargar: ${label}.`));
+
+      const name = file.name.toLowerCase();
+      const forbidden = ["whatsapp", "-wa", "screenshot", "captura", "screen_shot", "pantallazo"];
+      if (forbidden.some((p) => name.includes(p))) {
+        return reject(new Error(`${label}: No se aceptan capturas de pantalla ni fotos descargadas de WhatsApp. Toma una foto original con la cámara.`));
+      }
+
+      const sizeKB = file.size / 1024;
+      if (sizeKB < minSizeKB) {
+        return reject(new Error(`${label}: La imagen es muy liviana (${Math.round(sizeKB)} KB). Sube la foto original con buena resolución.`));
+      }
+
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        if (Math.max(img.width, img.height) < minDimension) {
+          return reject(new Error(`${label}: La resolución es muy baja (${img.width}x${img.height}px). Necesitamos al menos ${minDimension}px para leer los datos.`));
+        }
+        resolve(true);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error(`${label}: El archivo no es una imagen válida.`));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  document.getElementById("docForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const $ = (id) => document.getElementById(id);
+    const btn = $("submitBtn");
+    const status = $("status");
+
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span><span>Verificando calidad...</span>`;
+    status.style.display = "none";
+
+    try {
+      // 1. Validar las 4 fotos antes de empezar
+      const filesMap = {};
+      for (const { id, label, minKB, minPx } of camposFoto) {
+        const file = $(id).files[0];
+        await validateImage(file, label, minKB, minPx);
+        filesMap[id] = file;
+      }
+
+      // 2. Crear carpeta y pedir las URLs de subida
+      btn.innerHTML = `<span class="spinner"></span><span>Preparando subida rápida...</span>`;
+      const baseData = {
+        dni: $("dni").value.trim(),
+        nombre: $("nombre").value.trim(),
+        apellido: $("apellido").value.trim(),
+        fechaNacimiento: $("fechaNacimiento").value,
+        contacto: $("contacto").value.trim()
+      };
+      const filesMeta = camposFoto.map(({ id }) => {
+        const ext = (filesMap[id].name.split(".").pop() || "jpg").toLowerCase();
+        return { key: id, name: `${id.toUpperCase()}.${ext}`, mimeType: filesMap[id].type || "image/jpeg" };
+      });
+      const origen = location.protocol === "file:" ? "null" : location.origin;
+
+      const post = async (body) => {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(body)
+        });
+        const json = await res.json();
+        if (json.status !== "success") throw new Error(json.message);
+        return json;
+      };
+
+      const initJson = await post({ action: "init", ...baseData, origen, files: filesMeta });
+
+      // 3. Subir las 4 fotos en paralelo y en binario directo a Drive
+      btn.innerHTML = `<span class="spinner"></span><span>Subiendo fotos en máxima calidad...</span>`;
+      status.className = "ok";
+      status.textContent = "No cierres esta página hasta ver el comprobante.";
+      status.style.display = "block";
+
+      const uploadedUrls = {};
+      await Promise.all(camposFoto.map(async ({ id }) => {
+        const file = filesMap[id];
+        const upRes = await fetch(initJson.uploadUrls[id], {
+          method: "PUT",
+          headers: { "Content-Type": file.type || "image/jpeg" },
+          body: file
+        });
+        if (!upRes.ok) throw new Error(`Error al subir ${id}. Intenta nuevamente.`);
+        const fileData = await upRes.json();
+        uploadedUrls[id] = `https://drive.google.com/file/d/${fileData.id}/view`;
+      }));
+
+      // 4. Registrar la fila en la hoja
+      await post({ action: "finish", ...baseData, urls: uploadedUrls });
+
+      // 5. Comprobante
+      $("formCard").hidden = true;
+      $("receiptCard").hidden = false;
+      $("receiptData").innerHTML = `
+        <p><strong>Estudiante:</strong> ${baseData.nombre} ${baseData.apellido}</p>
+        <p><strong>DNI:</strong> ${baseData.dni}</p>
+        <p><strong>Fecha y hora:</strong> ${new Date().toLocaleString("es-AR")}</p>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      status.className = "err";
+      status.textContent = err.message;
+      status.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Enviar Documentación";
+    }
+  });
+</script>
+
+</body>
+</html>
+```[cite: 3]
