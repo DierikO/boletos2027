@@ -24,7 +24,7 @@ h2{font-size:20px;line-height:1.3;margin-bottom:8px}
 .sec{background:#fff;color:var(--blue)}
 .nuevo{background:var(--orange);border-color:var(--orange);color:var(--black);animation:pulso 1.8s 3}
 @keyframes pulso{50%{box-shadow:0 0 0 10px #f4ba2d55}}
-a:focus-visible,button:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--black);outline-offset:3px}
 .panel{margin-top:14px;padding:16px 18px;background:#f4f6fa;border-left:5px solid var(--blue)}
 .panel.fx{background:#fff8e6;border-color:var(--orange)}
 .panel[hidden]{display:none}
@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--black);outline-offs
 footer{padding:24px 22px;text-align:center;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 label{display:block;margin-top:16px;font-weight:600}
-input{width:100%;margin-top:6px;padding:12px;font:16px Poppins,sans-serif;border:1px solid #aab;border-radius:8px}
+input,select{width:100%;margin-top:6px;padding:12px;font:16px Poppins,sans-serif;border:1px solid #aab;border-radius:8px;background:#fff;color:var(--black)}
 small{display:block;font-weight:400}
 .btn:disabled{opacity:.6;cursor:wait}
 #status{display:none;margin-top:14px;padding:12px;border-radius:8px}
@@ -53,24 +53,43 @@ small{display:block;font-weight:400}
 <div class="hero" style="padding-bottom:28px"><h1>Inscripción</h1><p>Usá fotos originales de la cámara. No se aceptan capturas ni fotos de WhatsApp.</p></div>
 <section id="formCard">
 <form id="docForm">
-<label for="dni">Número de DNI<small>Sin puntos</small></label>
+<label for="nivel">Nivel educativo *</label>
+<select id="nivel" required>
+  <option value="" disabled selected>Seleccioná tu nivel...</option>
+  <option value="Primario">Primario</option>
+  <option value="Secundario">Secundario</option>
+  <option value="Terciario">Terciario</option>
+  <option value="Universitario">Universitario</option>
+</select>
+
+<div id="avisoSuperior" class="panel fx" hidden>
+  <strong>ℹ️ Importante para nivel Terciario y Universitario</strong>
+  <p>Por ahora completá tus datos personales, tu contacto y subí las fotos de tu DNI. Luego, acercate a la <strong>Dirección de Educación (Punto Digital, San Martín 666)</strong> para recibir asesoramiento sobre las constancias de alumno regular, documentación requerida y demás pasos.</p>
+</div>
+
+<label for="dni">Número de DNI *<small>Sin puntos</small></label>
 <input id="dni" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{7,8}" title="7 u 8 números, sin puntos" required>
-<label for="nombre">Nombre</label>
+<label for="nombre">Nombre *</label>
 <input id="nombre" type="text" required>
-<label for="apellido">Apellido</label>
+<label for="apellido">Apellido *</label>
 <input id="apellido" type="text" required>
-<label for="fechaNacimiento">Fecha de nacimiento</label>
+<label for="fechaNacimiento">Fecha de nacimiento *</label>
 <input id="fechaNacimiento" type="date" required>
-<label for="contacto">Contacto: número de celular<small>Con código de área. Lo usaremos para contactarte y sumarte a un grupo de WhatsApp. Si el estudiante es menor, poné el de un adulto responsable.</small></label>
+<label for="contacto">Contacto: número de celular *<small>Con código de área. Lo usaremos para contactarte y sumarte a un grupo de WhatsApp. Si el estudiante es menor, poné el de un adulto responsable.</small></label>
 <input id="contacto" type="tel" autocomplete="tel" placeholder="Ej: 3868 123456" pattern="[0-9 +\-]{10,18}" title="Número con código de área" required>
-<label for="dniFrente">Foto del DNI (frente)</label>
+
+<label for="dniFrente">Foto del DNI (frente) *</label>
 <input id="dniFrente" type="file" accept="image/*" capture="environment" required>
-<label for="dniDorso">Foto del DNI (dorso)</label>
+<label for="dniDorso">Foto del DNI (dorso) *</label>
 <input id="dniDorso" type="file" accept="image/*" capture="environment" required>
-<label for="constancia">Constancia de inscripción o alumno regular<small>Foto, no PDF</small></label>
-<input id="constancia" type="file" accept="image/*" capture="environment" required>
-<label for="foto4x4">Foto de frente del estudiante (tipo 4x4)</label>
-<input id="foto4x4" type="file" accept="image/*" capture="user" required>
+
+<div id="extraDocs">
+  <label for="constancia">Constancia de inscripción o alumno regular *<small>Foto, no PDF</small></label>
+  <input id="constancia" type="file" accept="image/*" capture="environment" required>
+  <label for="foto4x4">Foto de frente del estudiante (tipo 4x4) *</label>
+  <input id="foto4x4" type="file" accept="image/*" capture="user" required>
+</div>
+
 <button class="btn" id="submitBtn" type="submit">Enviar Documentación</button>
 <div id="status" role="status"></div>
 </form>
@@ -78,7 +97,7 @@ small{display:block;font-weight:400}
 <section id="receiptCard" hidden>
 <h2>✅ Documentación enviada</h2>
 <div id="receiptData"></div>
-<p>Guardá una captura de este comprobante.</p>
+<p style="margin-top:12px">Guardá una captura de este comprobante.</p>
 <a class="btn" href="./index.html">Volver a la página principal</a>
 </section>
 </main>
@@ -88,12 +107,36 @@ small{display:block;font-weight:400}
   // URL /exec de tu Apps Script
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdS0c8l2hU89hOJ5rrnoa3JS1aM4kNt9invp9YJI4W-BkgLN7elruUT7a1TVi3v-65_Q/exec";
 
-  const camposFoto = [
+  const camposFotoBase = [
     { id: "dniFrente", label: "Foto DNI (Frente)", minKB: 250, minPx: 1000 },
     { id: "dniDorso", label: "Foto DNI (Dorso)", minKB: 250, minPx: 1000 },
     { id: "constancia", label: "Constancia de Alumno Regular", minKB: 250, minPx: 1000 },
     { id: "foto4x4", label: "Foto tipo 4x4", minKB: 150, minPx: 600 }
   ];
+
+  const nivelSelect = document.getElementById("nivel");
+  const extraDocs = document.getElementById("extraDocs");
+  const avisoSuperior = document.getElementById("avisoSuperior");
+  const constanciaInput = document.getElementById("constancia");
+  const foto4x4Input = document.getElementById("foto4x4");
+
+  function esSuperior(nivel) {
+    return nivel === "Terciario" || nivel === "Universitario";
+  }
+
+  nivelSelect.addEventListener("change", () => {
+    const superior = esSuperior(nivelSelect.value);
+    avisoSuperior.hidden = !superior;
+    extraDocs.hidden = superior;
+    constanciaInput.required = !superior;
+    foto4x4Input.required = !superior;
+    constanciaInput.disabled = superior;
+    foto4x4Input.disabled = superior;
+    if (superior) {
+      constanciaInput.value = "";
+      foto4x4Input.value = "";
+    }
+  });
 
   // Limpiar automáticamente si pegan DNI con puntos o espacios
   document.getElementById("dni").addEventListener("input", (e) => {
@@ -139,12 +182,35 @@ small{display:block;font-weight:400}
     const btn = $("submitBtn");
     const status = $("status");
 
+    const nivel = $("nivel").value;
+    const superior = esSuperior(nivel);
+    const camposFoto = superior
+      ? camposFotoBase.filter((c) => c.id === "dniFrente" || c.id === "dniDorso")
+      : camposFotoBase;
+
     btn.disabled = true;
     btn.innerHTML = `<span class="spinner"></span><span>Verificando calidad...</span>`;
     status.style.display = "none";
 
     try {
-      // 1. Validar las 4 fotos antes de empezar
+      // 0. Verificar que los datos personales obligatorios no estén vacíos ni con solo espacios
+      const datosObligatorios = [
+        { id: "nivel", label: "Nivel educativo" },
+        { id: "dni", label: "Número de DNI" },
+        { id: "nombre", label: "Nombre" },
+        { id: "apellido", label: "Apellido" },
+        { id: "fechaNacimiento", label: "Fecha de nacimiento" },
+        { id: "contacto", label: "Contacto: número de celular" }
+      ];
+
+      for (const { id, label } of datosObligatorios) {
+        if (!$(id).value.trim()) {
+          $(id).focus();
+          throw new Error(`Es obligatorio completar: ${label}.`);
+        }
+      }
+
+      // 1. Validar solo las fotos que corresponden al nivel elegido
       const filesMap = {};
       for (const { id, label, minKB, minPx } of camposFoto) {
         const file = $(id).files[0];
@@ -155,6 +221,7 @@ small{display:block;font-weight:400}
       // 2. Crear carpeta y pedir las URLs de subida
       btn.innerHTML = `<span class="spinner"></span><span>Preparando subida rápida...</span>`;
       const baseData = {
+        nivel,
         dni: $("dni").value.trim(),
         nombre: $("nombre").value.trim(),
         apellido: $("apellido").value.trim(),
@@ -180,7 +247,7 @@ small{display:block;font-weight:400}
 
       const initJson = await post({ action: "init", ...baseData, origen, files: filesMeta });
 
-      // 3. Subir las 4 fotos en paralelo y en binario directo a Drive
+      // 3. Subir las fotos en paralelo y en binario directo a Drive
       btn.innerHTML = `<span class="spinner"></span><span>Subiendo fotos en máxima calidad...</span>`;
       status.className = "ok";
       status.textContent = "No cierres esta página hasta ver el comprobante.";
@@ -208,7 +275,9 @@ small{display:block;font-weight:400}
       $("receiptData").innerHTML = `
         <p><strong>Estudiante:</strong> ${baseData.nombre} ${baseData.apellido}</p>
         <p><strong>DNI:</strong> ${baseData.dni}</p>
-        <p><strong>Fecha y hora:</strong> ${new Date().toLocaleString("es-AR")}</p>`;
+        <p><strong>Nivel:</strong> ${baseData.nivel}</p>
+        <p><strong>Fecha y hora:</strong> ${new Date().toLocaleString("es-AR")}</p>
+        ${superior ? `<div class="panel fx"><strong>Recordatorio:</strong> Acercate por la Dirección de Educación (Punto Digital, San Martín 666) para recibir asesoramiento sobre las constancias de alumno regular y documentación faltante.</div>` : ""}`;
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       status.className = "err";
@@ -222,4 +291,3 @@ small{display:block;font-weight:400}
 
 </body>
 </html>
-```[cite: 3]
