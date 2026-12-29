@@ -5,6 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boleto Gratuito 2027 - San Carlos</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+/* Estilos del formulario */
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 6px;
+}
+
+label small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  font: 15px Poppins, sans-serif;
+  color: var(--black);
+  background: #fff;
+  border: 2px solid #cbd2d9;
+  border-radius: 8px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+input[type="file"] {
+  padding: 10px;
+  background: #f4f6fa;
+  border-style: dashed;
+  font-size: 14px;
+}
+
+/* Mensajes de estado y spinner */
+#status {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#status.ok {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #137333;
+}
+
+#status.err {
+  background: #fce8e6;
+  color: #c5221f;
+  border: 1px solid #c5221f;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
 <style>
 :root{--black:#272a31;--orange:#f4ba2d;--blue:#29548f}
 *{margin:0;padding:0;box-sizing:border-box}
