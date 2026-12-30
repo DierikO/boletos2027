@@ -168,8 +168,8 @@ button:disabled {
 <input id="dniDorso" type="file" accept="image/*" capture="environment" required>
 
 <div id="extraDocs">
-  <label for="constancia">Constancia de inscripción o alumno regular *<small>Foto, no PDF</small></label>
-  <input id="constancia" type="file" accept="image/*" capture="environment" required>
+  <label for="constancia">Constancia de inscripción o alumno regular (opcional)<small>Foto, no PDF</small></label>
+  <input id="constancia" type="file" accept="image/*" capture="environment">
   <label for="foto4x4">Foto de frente del estudiante (tipo 4x4) *</label>
   <input id="foto4x4" type="file" accept="image/*" capture="user" required>
 </div>
@@ -225,7 +225,6 @@ button:disabled {
     const superior = esSuperior(nivelSelect.value);
     avisoSuperior.hidden = !superior;
     extraDocs.hidden = superior;
-    constanciaInput.required = !superior;
     foto4x4Input.required = !superior;
     constanciaInput.disabled = superior;
     foto4x4Input.disabled = superior;
@@ -281,9 +280,10 @@ button:disabled {
 
     const nivel = $("nivel").value;
     const superior = esSuperior(nivel);
-    const camposFoto = superior
+    const camposFoto = (superior
       ? camposFotoBase.filter((c) => c.id === "dniFrente" || c.id === "dniDorso")
-      : camposFotoBase;
+      : camposFotoBase
+    ).filter((c) => c.id !== "constancia" || $(c.id).files[0]);
 
     btn.disabled = true;
     btn.innerHTML = `<span class="spinner"></span><span>Verificando calidad...</span>`;
